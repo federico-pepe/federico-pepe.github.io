@@ -63,6 +63,10 @@ header, main, footer {
   margin: 0 auto;
 }
 
+.text-center {
+  text-align: center;
+}
+
 // ── Header + Navigation ───────────────────────────────────────────────────────
 //
 //  Mobile:  4px top border · hamburger on left · site name on right
@@ -684,19 +688,20 @@ nav {
 // ── Static pages ──────────────────────────────────────────────────────────────
 
 .page header {
-  padding: 1.75rem 0 1.5rem;
+  padding: 0 ;
 
   h1 {
     font-family: var(--sans);
-    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-size: clamp(2rem, 4vw, 5rem);
     font-weight: 300;
     letter-spacing: -0.02em;
     line-height: 1.15;
+    text-align: center;
   }
 }
 
 @media (min-width: 601px) {
-  .page header { padding: 3rem 0 2rem; }
+  .page header { padding: 1.75rem 0 2rem; }
 }
 
 .page-content {
@@ -705,13 +710,7 @@ nav {
 
   > * + * { margin-top: 1.25rem; }
 
-  p {
-    font-family: var(--serif);
-    font-size: 1rem;
-    line-height: 1.75;
-  }
-
-  h2 {
+  /*h2 {
     font-family: var(--sans);
     font-size: 1rem;
     font-weight: 600;
@@ -782,8 +781,9 @@ nav {
       font-style: normal;
       margin-top: 1.25rem;
     }
-  }
+  }*/
 }
+
 
 // ── Projects collection — card grid ──────────────────────────────────────────
 

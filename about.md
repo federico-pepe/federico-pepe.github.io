@@ -1,11 +1,15 @@
 ---
 layout: page
-title: About me
+title: Chi sono
 permalink: /about/
 ---
-[English Version](/en/about)
+🇬🇧 [Click here for the English version](/en/about)
+{: .text-center }
 
-## Bio (breve)
+## Riguardo a questo sito
+Sono un essere umano. Cambio spesso idea. Faccio il possibile per imparare cose nuove ogni giorno attraverso la mia curiosità e grazie allo scambio continuo con altre persone. Mi piace ascoltare gli altri perché mi spinge a mettere in discussione ciò in cui credo, che si tratti di qualcosa di piccolo o di qualcosa di profondamente importante. Ciò che pubblico qui su questo sito riflette come mi sento in quel preciso momento. Nel corso del tempo potrei aver cambiato idea e ciò che ho scritto in passato potrebbe non corrispondere più a quello in cui credo oggi. Questo sito è una testimonianza del mio percorso, un'istantanea di come i miei pensieri possano cambiare nel tempo. Tenete sempre presente questo quando navigate in questo sito.
+
+## Chi sono (versione breve)
 Da sempre appassionato di musica e tecnologia, Federico Pepe oggi ama definirsi semplicemente un *esperto di tecnologie musicali*.
 
 Il suo percorso di studi e la sua ricerca personale e artistica l'hanno portato, negli anni, a investigare tutti i possibili collegamenti tra queste due discipline.
@@ -20,7 +24,7 @@ Facendo tesoro di tutta l'esperienza accumulata in questi anni, nel 2025 insieme
 
 Il desiderio di aiutare le persone a realizzare i loro obiettivi è la cosa che lo spinge a fare tutto quello che fa. Ama imparare sempre cose nuove, scontrarsi con nuovi problemi e trasmettere tutto quello che ha imparato negli anni nel modo più semplice e comprensibile possibile.
 
-## Bio (lunga, in aggiornamento)
+## Chi sono (versione lunga, in aggiornamento)
 
 Federico Pepe è un esperto di tecnologie musicali, un docente e un creative coder. La sua forte passione per la musica e la tecnologia l'ha portato, nella sua ricerca personale e artistica, a investigare tutti i possibili collegamenti tra queste due discipline.
 
@@ -46,7 +50,7 @@ Nel 2025 fonda **Frequenze**: un Ableton Certified Training Center che propone c
 
 > I musicisti devono suonare gli strumenti che meglio riflettono il tempo in cui si vive, usare la tecnologia che ti può dare tutto quello che vuoi ascoltare. E tutti quei puristi se ne vanno in giro a parlare di come gli strumenti elettrici rovineranno la musica. È la musica cattiva quella che rovinerà la musica, non gli strumenti che i musicisti decidono di usare. Non ci vedo niente di sbagliato con gli strumenti elettrici, fintanto che ci saranno dei grandi musicisti a suonarli veramente bene. <cite>– Miles Davis</cite>
 
-## Contatti
+## Contatti e link ai miei profili social
 
 - <i class="bi bi-envelope-fill"></i> [&#102;&#101;&#100;&#101;&#114;&#105;&#99;&#111;&#64;&#102;&#101;&#100;&#101;&#114;&#105;&#99;&#111;&#112;&#101;&#112;&#101;&#46;&#99;&#111;&#109;](&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#102;&#101;&#100;&#101;&#114;&#105;&#99;&#111;&#64;&#102;&#101;&#100;&#101;&#114;&#105;&#99;&#111;&#112;&#101;&#112;&#101;&#46;&#99;&#111;&#109;)
 - <i class="bi bi-github"></i> [github.com/federico-pepe](https://github.com/federico-pepe)

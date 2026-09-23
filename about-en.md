@@ -1,11 +1,17 @@
 ---
 layout: page
-title: About me
+title: About
 permalink: /en/about/
 lang: en
 ---
+🇮🇹 [Per la versione italiana, clicca qui](/about)
+{: .text-center }
 
-## Bio (short)
+## About this website
+
+I'm human. I change my mind a lot, mostly because I'm always learning: from my own curiosity and from the people I talk to. I like listening to others because it pushes me to question what I believe, whether it's something small or something deeply important. What I publish here on this website reflects how I felt at that specific moment in time. I may think differently later, and something I wrote in the past may no longer match what I believe today. This site is also a record of that journey, a snapshot of how my thoughts have changed over time. Keep this in mind as you read.
+
+## About me (short version)
 Always passionate about music and technology, Federico Pepe today likes to simply describe himself as a *music technology expert*.
 
 His academic path and personal artistic research have led him, over the years, to explore every possible connection between these two disciplines.
@@ -20,7 +26,7 @@ Drawing on all the experience accumulated over the years, in 2025 he co-founded 
 
 The desire to help people achieve their goals is what drives everything he does. He loves learning new things, tackling new challenges, and sharing what he has learned over the years in the simplest and most accessible way possible.
 
-## Bio (long)
+## About me (long version)
 
 Federico Pepe is a music technology expert, educator, and creative coder. His deep passion for music and technology has led him, in his personal and artistic research, to explore every possible connection between these two disciplines.
 
@@ -46,7 +52,7 @@ In 2025 he co-founded **Frequenze**: an Ableton Certified Training Center offeri
 
 > Musicians have to play the instruments that best reflect the times we're in, play the technology that will give you what you want to hear. All these purists are walking around talking about how electrical instruments will ruin music. Bad music is what will ruin music, not the instruments the musicians choose to play. I don't see nothing wrong with electrical instrumens as long as you get great musicians who will play them right <cite>– Miles Davis</cite>
 
-## Contact
+## Contact me and social links
 
 - <i class="bi bi-envelope-fill"></i> [&#102;&#101;&#100;&#101;&#114;&#105;&#99;&#111;&#64;&#102;&#101;&#100;&#101;&#114;&#105;&#99;&#111;&#112;&#101;&#112;&#101;&#46;&#99;&#111;&#109;](&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#102;&#101;&#100;&#101;&#114;&#105;&#99;&#111;&#64;&#102;&#101;&#100;&#101;&#114;&#105;&#99;&#111;&#112;&#101;&#112;&#101;&#46;&#99;&#111;&#109;)
 - <i class="bi bi-github"></i> [github.com/federico-pepe](https://github.com/federico-pepe)
