@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Ableton Push 3 è arrivato"
-date: 2023-05-25 18:16:46 +0000
+date: 2023-05-23 15:13:31 +0200
 categories: ["Ableton Push"]
 tags: ["Ableton Push", "Ableton Push 3", "Standalone"]
 description: "Ableton Push 3 è disponibile in versione Controller e Standalone. Pad MPE, scheda audio integrata, batteria, SSD e un processore dedicato: ecco le mie impressioni."

@@ -13,7 +13,7 @@ layout: default
     <li class="idx-row">
       <span class="idx-year">{% if y != lastYear %}{{ y }}{% endif %}</span>
       <time class="idx-date" datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: "%-d %b" }}</time>
-      <span class="idx-title">{{ event.title }}{% if event.collaborators %} <span class="event-collaborators">w/ {{ event.collaborators }}</span>{% endif %}</span>
+      <span class="idx-title">{{ event.title }}{% if event.collaborators %} <span class="event-collaborators">{{ event.collaborators }}</span>{% endif %}</span>
       {% if event.location %}<span class="idx-tag">{{ event.location }}</span>{% endif %}
     </li>
     {% assign lastYear = y %}

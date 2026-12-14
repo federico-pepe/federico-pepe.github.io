@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Impara Push 3"
-date: 2023-05-23 15:13:31 +0200
+date: 2023-05-25 18:16:46 +0000
 categories: ["Ableton Push"]
 tags: ["Ableton Push 3", "Impara Push", "Standalone", "Tutorial", "Corso"]
 type: "youtube"
