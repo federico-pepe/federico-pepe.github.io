@@ -7,7 +7,7 @@ permalink: /about/
 {: .text-center }
 
 ## Riguardo a questo sito
-Sono un essere umano. Cambio spesso idea. Faccio il possibile per imparare cose nuove ogni giorno attraverso la mia curiosità e grazie allo scambio continuo con altre persone. Mi piace ascoltare gli altri perché mi spinge a mettere in discussione ciò in cui credo, che si tratti di qualcosa di piccolo o di qualcosa di profondamente importante. Ciò che pubblico qui su questo sito riflette come mi sento in quel preciso momento. Nel corso del tempo potrei aver cambiato idea e ciò che ho scritto in passato potrebbe non corrispondere più a quello in cui credo oggi. Questo sito è una testimonianza del mio percorso, un'istantanea di come i miei pensieri possano cambiare nel tempo. Tenete sempre presente questo quando navigate in questo sito.
+Sono un essere umano. Cambio spesso idea. Cerco di imparare cose nuove ogni giorno attraverso la mia curiosità e grazie allo scambio continuo con altre persone. Mi piace ascoltare gli altri perché mi spinge a mettere in discussione ciò in cui credo, che si tratti di qualcosa di piccolo o di profondamente importante. Ciò che pubblico qui su questo sito riflette come mi sento in quel preciso momento. Nel corso del tempo potrei aver cambiato idea e ciò che ho scritto in passato potrebbe non corrispondere più a quello in cui credo oggi. Questo sito è una testimonianza del mio percorso, un'istantanea di come i miei pensieri possano cambiare nel tempo. Quando navigate in questo sito e leggete i contenuti pubblicati, tenete sempre a mente queste parole.
 
 ## Chi sono (versione breve)
 Da sempre appassionato di musica e tecnologia, Federico Pepe oggi ama definirsi semplicemente un *esperto di tecnologie musicali*.

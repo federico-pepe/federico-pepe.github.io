@@ -599,6 +599,25 @@ nav {
     margin: 2rem auto;
   }
 
+  // Image (linked or not) + caption share one filled box
+  p:has(> img):has(> em),
+  p:has(> a > img):has(> em) {
+    background-color: var(--fill);
+    border: 1px solid var(--faint);
+    img {
+      margin: 0 auto;
+      padding: 1rem;
+    }
+  }
+
+  img + em,
+  a:has(> img) + em {
+    text-align: center;
+    font-size: 0.9rem;
+    display: block;
+    padding: 1rem 0;
+  }
+
   iframe {
     width: 100%;
     aspect-ratio: 16 / 9;
