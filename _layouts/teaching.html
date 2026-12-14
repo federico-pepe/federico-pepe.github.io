@@ -5,24 +5,18 @@ layout: default
   <header>
     <h1>{{ page.title }}</h1>
   </header>
-  <section class="posts">
+  <ul class="idx-list">
     {% assign sorted_events = site.teaching | sort: "date" | reverse %}
-    {% assign grouped = sorted_events | group_by_exp: "item", "item.date | date: '%Y'" %}
-    {% for group in grouped %}
-    <div class="year-group">
-      <p class="year-label">{{ group.name }}</p>
-      <ul class="teaching-list">
-        {% for event in group.items %}
-        <li>
-          <div class="event-name">{{ event.title }}{% if event.collaborators %} <span class="event-collaborators">w/ {{ event.collaborators }}</span>{% endif %}</div>
-          <div class="event-meta">
-            <span class="location">{{ event.location }}</span>
-            <time datetime="{{ event.date | date: "%Y-%m-%d" }}">{{ event.date_label }}</time>
-          </div>
-        </li>
-        {% endfor %}
-      </ul>
-    </div>
+    {% assign lastYear = "" %}
+    {% for event in sorted_events %}
+    {% assign y = event.date | date: "%Y" %}
+    <li class="idx-row">
+      <span class="idx-year">{% if y != lastYear %}{{ y }}{% endif %}</span>
+      <time class="idx-date" datetime="{{ event.date | date: '%Y-%m-%d' }}">{{ event.date | date: "%-d %b" }}</time>
+      <span class="idx-title">{{ event.title }}{% if event.collaborators %} <span class="event-collaborators">w/ {{ event.collaborators }}</span>{% endif %}</span>
+      {% if event.location %}<span class="idx-tag">{{ event.location }}</span>{% endif %}
+    </li>
+    {% assign lastYear = y %}
     {% endfor %}
-  </section>
+  </ul>
 </article>

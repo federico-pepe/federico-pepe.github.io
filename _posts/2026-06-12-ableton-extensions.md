@@ -1,5 +1,6 @@
 ---
 layout: post
+lang: en
 title: "Ableton Extensions and the Extension SDK"
 date: 2026-06-12
 categories: ["Ableton Live", "Ableton Extensions"]

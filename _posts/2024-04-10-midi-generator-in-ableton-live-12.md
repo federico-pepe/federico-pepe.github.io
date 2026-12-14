@@ -2,7 +2,7 @@
 layout: post
 title: "MIDI Generator in Ableton Live 12"
 date: 2024-04-10 11:12:23 +0000
-categories: ["Ableton Live 12"]
+categories: ["Ableton Live"]
 tags: ["Ableton", "Ableton Live 12", "MIDI Generator"]
 description: "I MIDI Generator di Ableton Live 12 (Rhythm, Seed, Shape, Stacks) spiegati nel dettaglio: come usarli per superare il blocco creativo e generare ritmi, melodie e accordi."
 ---

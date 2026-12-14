@@ -2,7 +2,7 @@
 layout: post
 title: "Rewire in Ableton Live 11"
 date: 2021-03-17 22:05:02 +0000
-categories: ["Ableton"]
+categories: ["Ableton Live"]
 tags: ["Ableton Live 11", "Audio", "Driver IAC", "Live 11", "Propellerhead", "Rewire", "Steinberg"]
 description: "Il ReWire in Ableton Live 11 è disabilitato di default ma si può riattivare con una riga nel file Options.txt. Spiego come fare e quali alternative usare per MIDI e audio."
 ---

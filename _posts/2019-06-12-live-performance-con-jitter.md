@@ -2,7 +2,7 @@
 layout: post
 title: "Live Performance con jitter"
 date: 2019-06-12 15:38:59 +0000
-categories: ["Ableton"]
+categories: ["Ableton Live"]
 tags: ["Ableton", "Ableton Push", "Jitter", "Max/MSP", "Performance", "Visual"]
 description: "Visual generativi con Jitter e Max4Live controllati da Ableton Push 2: come ho costruito la patch per sincronizzare grafica e musica dal vivo a Verona."
 ---

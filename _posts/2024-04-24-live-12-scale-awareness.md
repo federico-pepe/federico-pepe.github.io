@@ -2,7 +2,7 @@
 layout: post
 title: "Live 12: Scale Awareness"
 date: 2024-04-24 12:41:09 +0000
-categories: ["Ableton Live 12"]
+categories: ["Ableton Live"]
 tags: ["Ableton", "Ableton Live 12", "Editor MIDI", "Meld", "Scale Awareness"]
 description: "La scale awareness di Ableton Live 12 aggiorna effetti MIDI, generatori e il synth Meld per seguire tonalità e scala: tutto quello che c'è da sapere per usarla al meglio."
 ---

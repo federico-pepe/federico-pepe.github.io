@@ -2,7 +2,7 @@
 layout: post
 title: "Processing e Ableton: sincronizzare musica e visual via MIDI"
 date: 2017-03-05 14:03:54 +0000
-categories: ["Ableton", "Audio"]
+categories: ["Processing"]
 tags: ["Albeton Live", "MIDI", "Processing", "Sincronizzazione"]
 description: "Come sincronizzare visual generativi in Processing con la musica di Ableton Live via MIDI, usando la libreria The MidiBus e il driver IAC su macOS."
 ---
