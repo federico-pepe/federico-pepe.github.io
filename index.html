@@ -2,31 +2,75 @@
 layout: default
 title: Ableton Certified Trainer
 ---
-<section class="posts">
-  {% assign postsByYear = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
-  {% for yearGroup in postsByYear %}
-  <div class="year-group">
-    <p class="year-label">{{ yearGroup.name }}</p>
-    {% for post in yearGroup.items %}
-    <article class="post-item">
-      <div class="post-date-col" aria-hidden="true">
-        <span class="post-date-day">{{ post.date | date: "%-d" }}</span>
-        <span class="post-date-mth">{{ post.date | date: "%b" }}</span>
-      </div>
-      <div class="post-item-body">
-        {% if post.categories.size > 0 %}
-        <span class="post-item-tag">{{ post.categories | first }}</span>
-        {% endif %}
-        <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-        {% if post.description %}
-        <p class="post-item-excerpt">{{ post.description }}</p>
-        {% elsif post.excerpt %}
-        <p class="post-item-excerpt">{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
-        {% endif %}
-        <a class="read-more" href="{{ post.url | relative_url }}">Continue reading</a>
-      </div>
-    </article>
-    {% endfor %}
-  </div>
+<div class="idx-filters" id="idx-filters" role="group" aria-label="Filtra per categoria"></div>
+
+<ul class="idx-list" id="idx-list">
+  {% for post in site.posts %}
+  {% assign cat = post.categories | first %}
+  <li class="idx-row" data-cat="{{ cat | escape }}" data-year="{{ post.date | date: '%Y' }}">
+    <span class="idx-year"></span>
+    <time class="idx-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b" }}</time>
+    <a class="idx-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    {% if cat %}<span class="idx-tag">{{ cat }}</span>{% endif %}
+  </li>
   {% endfor %}
-</section>
+</ul>
+
+<script>
+(function () {
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#idx-list .idx-row'));
+  var nav = document.getElementById('idx-filters');
+  var counts = {};
+  rows.forEach(function (r) {
+    var c = r.dataset.cat;
+    if (c) counts[c] = (counts[c] || 0) + 1;
+  });
+  var cats = Object.keys(counts).sort(function (a, b) {
+    return counts[b] - counts[a] || a.localeCompare(b);
+  });
+
+  function pill(label, value, count) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'idx-pill';
+    b.dataset.value = value;
+    b.appendChild(document.createTextNode(label));
+    if (count != null) {
+      var s = document.createElement('span');
+      s.className = 'idx-pill-n';
+      s.textContent = count;
+      b.appendChild(s);
+    }
+    nav.appendChild(b);
+  }
+  pill('All', '', null);
+  cats.forEach(function (c) { pill(c, c, counts[c]); });
+
+  function apply(value) {
+    var lastYear = null;
+    rows.forEach(function (r) {
+      var show = !value || r.dataset.cat === value;
+      r.hidden = !show;
+      var y = r.querySelector('.idx-year');
+      if (show && r.dataset.year !== lastYear) {
+        lastYear = r.dataset.year;
+        y.textContent = lastYear;
+      } else {
+        y.textContent = '';
+      }
+    });
+    Array.prototype.forEach.call(nav.children, function (b) {
+      b.setAttribute('aria-pressed', b.dataset.value === value ? 'true' : 'false');
+    });
+    history.replaceState(null, '', value ? '#' + encodeURIComponent(value) : location.pathname);
+  }
+
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('.idx-pill');
+    if (b) apply(b.dataset.value);
+  });
+
+  var initial = decodeURIComponent(location.hash.slice(1));
+  apply(counts[initial] ? initial : '');
+})();
+</script>

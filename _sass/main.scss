@@ -22,7 +22,7 @@
   --accent: #0000FF;
   --waring: rgb(255, 193, 7);
   --warning-subtle: rgb(255, 243, 205);
-  --col:    750px;
+  --col:    850px;
   --sans:   system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --serif:  "Source Serif 4", ui-serif, Georgia, serif;
   --mono:   "Courier New", Courier, monospace;
@@ -976,4 +976,123 @@ footer {
     line-height: 1.5;
     text-align: center;
   }
+}
+
+// ── Index: table layout (experiment) ──────────────────────────────────────────
+
+.idx-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 0.4rem;
+  padding: 0.5rem 0 1.5rem;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.idx-pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font: 500 0.75rem/1 var(--sans);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--faint);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+
+  &:hover { border-color: var(--ink); }
+
+  &[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+}
+
+.idx-pill-n {
+  color: var(--mid);
+  font-variant-numeric: tabular-nums;
+
+  .idx-pill[aria-pressed="true"] & { color: var(--faint); }
+}
+
+.idx-list {
+  list-style: none;
+  padding-bottom: 4rem;
+}
+
+.idx-row {
+  display: grid;
+  grid-template-columns: 3.25rem 4rem 1fr;
+  column-gap: 1rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+  font-family: var(--sans);
+
+  &[hidden] { display: none; }
+}
+
+.idx-year,
+.idx-date {
+  font-size: 0.8rem;
+  color: var(--mid);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.idx-year {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.idx-date { text-transform: uppercase; }
+
+.idx-title {
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: var(--ink);
+  text-decoration: none;
+
+  &:hover { color: var(--accent); }
+}
+
+.idx-tag {
+  grid-column: 3;
+  margin-top: 0.2rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mid);
+}
+
+@media (min-width: 601px) {
+  .idx-row {
+    grid-template-columns: 4rem 4.25rem 1fr auto;
+    column-gap: 1.25rem;
+  }
+
+  .idx-tag {
+    grid-column: auto;
+    margin-top: 0;
+    justify-self: end;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: var(--fill);
+  }
+}
+
+// Teaching: title is plain text, not a link
+span.idx-title:hover { color: var(--ink); }
+
+.idx-title .event-collaborators {
+  display: block;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  margin-top: 0.1rem;
 }
