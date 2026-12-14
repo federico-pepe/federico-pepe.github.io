@@ -2,7 +2,7 @@
 layout: post
 title: "Tutte le novità di Ableton Live 12.1 (beta) su Push 3"
 date: 2024-07-07 12:39:46 +0000
-categories: ["Ableton Live 12", "Ableton Push"]
+categories: ["Ableton Live", "Ableton Push"]
 tags: ["Ableton", "Ableton Push 3", "Live 12.1"]
 description: "Ableton Live 12.1 beta porta su Push 3 mapping delle Macro, Macro Variations, hotspot WiFi, filtri nel browser e molto altro: tutte le novità spiegate nel dettaglio."
 ---
