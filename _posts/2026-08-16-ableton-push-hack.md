@@ -1,5 +1,6 @@
 ---
 layout: post
+lang: en
 title: "Push Hack: how I hacked my Ableton Push 3 Standalone"
 date: 2026-08-16
 categories: ["Ableton Push"]

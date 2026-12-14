@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "What is sound?"
+title: "Cos'è il suono"
 date: 2015-05-24 16:57:50 +0000
 categories: ["Audio Engineering"]
 description: "Cos'è il suono? Una spiegazione chiara di onde sonore, compressione e rarefazione dell'aria, e come il nostro orecchio trasforma le vibrazioni in percezione uditiva."

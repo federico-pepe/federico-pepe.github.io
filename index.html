@@ -2,12 +2,13 @@
 layout: default
 title: Ableton Certified Trainer
 ---
-<div class="idx-filters" id="idx-filters" role="group" aria-label="Filtra per categoria"></div>
+<div class="idx-filters" id="idx-filters" role="group" aria-label="Filtri"></div>
 
 <ul class="idx-list" id="idx-list">
   {% for post in site.posts %}
   {% assign cat = post.categories | first %}
-  <li class="idx-row" data-cat="{{ cat | escape }}" data-year="{{ post.date | date: '%Y' }}">
+  {% assign plang = post.lang | default: "it" %}
+  <li class="idx-row" data-cat="{{ cat | escape }}" data-lang="{{ plang }}" data-year="{{ post.date | date: '%Y' }}">
     <span class="idx-year"></span>
     <time class="idx-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b" }}</time>
     <div class="idx-body">
@@ -27,19 +28,24 @@ title: Ableton Certified Trainer
 (function () {
   var rows = Array.prototype.slice.call(document.querySelectorAll('#idx-list .idx-row'));
   var nav = document.getElementById('idx-filters');
-  var counts = {};
-  rows.forEach(function (r) {
-    var c = r.dataset.cat;
-    if (c) counts[c] = (counts[c] || 0) + 1;
-  });
-  var cats = Object.keys(counts).sort(function (a, b) {
-    return counts[b] - counts[a] || a.localeCompare(b);
-  });
+  var state = { lang: '', cat: '' };
 
-  function pill(label, value, count) {
+  function tally(attr) {
+    var t = {};
+    rows.forEach(function (r) {
+      var v = r.dataset[attr];
+      if (v) t[v] = (t[v] || 0) + 1;
+    });
+    return t;
+  }
+  function byCount(t) {
+    return Object.keys(t).sort(function (a, b) { return t[b] - t[a] || a.localeCompare(b); });
+  }
+  function pill(label, group, value, count) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'idx-pill';
+    b.dataset.group = group;
     b.dataset.value = value;
     b.appendChild(document.createTextNode(label));
     if (count != null) {
@@ -50,13 +56,25 @@ title: Ableton Certified Trainer
     }
     nav.appendChild(b);
   }
-  pill('All', '', null);
-  cats.forEach(function (c) { pill(c, c, counts[c]); });
+  function divider() {
+    var d = document.createElement('span');
+    d.className = 'idx-sep';
+    d.setAttribute('aria-hidden', 'true');
+    nav.appendChild(d);
+  }
 
-  function apply(value) {
+  var langs = tally('lang'), cats = tally('cat');
+  pill('All', '', '', null);
+  divider();
+  byCount(langs).forEach(function (l) { pill(l.toUpperCase(), 'lang', l, langs[l]); });
+  divider();
+  byCount(cats).forEach(function (c) { pill(c, 'cat', c, cats[c]); });
+
+  function apply() {
     var lastYear = null;
     rows.forEach(function (r) {
-      var show = !value || r.dataset.cat === value;
+      var show = (!state.cat || r.dataset.cat === state.cat) &&
+                 (!state.lang || r.dataset.lang === state.lang);
       r.hidden = !show;
       var y = r.querySelector('.idx-year');
       if (show && r.dataset.year !== lastYear) {
@@ -66,18 +84,31 @@ title: Ableton Certified Trainer
         y.textContent = '';
       }
     });
-    Array.prototype.forEach.call(nav.children, function (b) {
-      b.setAttribute('aria-pressed', b.dataset.value === value ? 'true' : 'false');
+    var none = !state.cat && !state.lang;
+    Array.prototype.forEach.call(nav.querySelectorAll('.idx-pill'), function (b) {
+      var g = b.dataset.group;
+      var on = g ? state[g] === b.dataset.value : none;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    history.replaceState(null, '', value ? '#' + encodeURIComponent(value) : location.pathname);
+    var q = new URLSearchParams();
+    if (state.lang) q.set('lang', state.lang);
+    if (state.cat) q.set('cat', state.cat);
+    var str = q.toString();
+    history.replaceState(null, '', str ? '#' + str : location.pathname);
   }
 
   nav.addEventListener('click', function (e) {
     var b = e.target.closest('.idx-pill');
-    if (b) apply(b.dataset.value);
+    if (!b) return;
+    var g = b.dataset.group;
+    if (!g) { state.lang = ''; state.cat = ''; }
+    else state[g] = state[g] === b.dataset.value ? '' : b.dataset.value;
+    apply();
   });
 
-  var initial = decodeURIComponent(location.hash.slice(1));
-  apply(counts[initial] ? initial : '');
+  var h = new URLSearchParams(location.hash.slice(1));
+  if (langs[h.get('lang')]) state.lang = h.get('lang');
+  if (cats[h.get('cat')]) state.cat = h.get('cat');
+  apply();
 })();
 </script>
