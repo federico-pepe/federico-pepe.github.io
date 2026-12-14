@@ -2,7 +2,7 @@
 layout: post
 title: "Ableton Live 10 in public beta: le principali novità."
 date: 2018-01-14 21:59:33 +0000
-categories: ["Ableton"]
+categories: ["Ableton Live"]
 tags: ["Ableton", "Aggiornamento", "Live 10", "Novità", "What's New"]
 description: "Ableton Live 10 è in public beta: nuova interfaccia, funzione Capture, device Wavetable ed Echo, gruppi annidati, Max for Live integrato e molto altro."
 ---

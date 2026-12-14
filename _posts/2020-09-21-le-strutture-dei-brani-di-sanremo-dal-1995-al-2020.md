@@ -2,7 +2,7 @@
 layout: post
 title: "Le strutture dei brani vincitori di Sanremo dal 1995 al 2020"
 date: 2020-09-21 10:31:04 +0000
-categories: ["Ableton", "Music", "Track Deconstruction"]
+categories: ["Track Deconstruction"]
 tags: ["Arrangiamento", "Brani", "Festival di Sanremo", "Musica", "Sanremo", "Strutture"]
 description: "Ho trascritto le strutture di 25 brani vincitori di Sanremo dal 1995 al 2020 in un progetto Ableton Live scaricabile gratis: uno strumento pratico per chi compone."
 ---

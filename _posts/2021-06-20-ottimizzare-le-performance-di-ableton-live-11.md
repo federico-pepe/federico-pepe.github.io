@@ -2,7 +2,7 @@
 layout: post
 title: "Ottimizzare le performance di Ableton Live 11"
 date: 2021-06-20 15:28:06 +0000
-categories: ["Ableton"]
+categories: ["Ableton Live"]
 tags: ["Ableton Live 11", "CPU", "Live 11", "Performance"]
 description: "Guida pratica per ottimizzare Ableton Live 11: buffer size, sample rate, bit depth, freeze delle tracce, SSD, indicizzazione e tutti i consigli per evitare audio dropouts."
 ---
