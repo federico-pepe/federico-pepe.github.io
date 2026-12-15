@@ -1027,7 +1027,7 @@ footer {
 
 .idx-row {
   display: grid;
-  grid-template-columns: 3.25rem 4rem 1fr;
+  grid-template-columns: 4rem 1fr;   // mobile: date | title (year gets its own line)
   column-gap: 1rem;
   align-items: baseline;
   padding: 0.85rem 0;
@@ -1051,6 +1051,13 @@ footer {
 
 .idx-date { text-transform: uppercase; }
 
+// Mobile: year sits on its own line above the first row of each year
+.idx-year:empty { display: none; }
+.idx-year:not(:empty) {
+  grid-column: 1 / -1;
+  margin-bottom: 0.35rem;
+}
+
 .idx-title {
   font-size: 1.05rem;
   line-height: 1.35;
@@ -1061,7 +1068,7 @@ footer {
 }
 
 .idx-tag {
-  grid-column: 3;
+  grid-column: 2;
   margin-top: 0.2rem;
   font-size: 0.6rem;
   font-weight: 600;
@@ -1074,6 +1081,13 @@ footer {
   .idx-row {
     grid-template-columns: 4rem 4.25rem 1fr auto;
     column-gap: 1.25rem;
+  }
+
+  // Desktop: year back in its own column (also when empty)
+  .idx-year:empty { display: block; }
+  .idx-year:not(:empty) {
+    grid-column: auto;
+    margin-bottom: 0;
   }
 
   .idx-tag {
