@@ -25,7 +25,7 @@ bundle exec jekyll build                # build to _site/
 | `_layouts/` | `default`, `post`, `page`, `teaching` |
 | `_sass/main.scss` | All styles. `assets/css/style.scss` is the entry point |
 | `index.html` | Home page: post list with filters |
-| `teaching.html`, `projects.md`, `about.md` | Static pages |
+| `events.html`, `projects.md`, `about.md` | Static pages |
 
 ## Writing a post
 
