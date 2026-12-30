@@ -1,7 +1,7 @@
 ---
 title: "Workshop for future producers (2nd edition)"
-location: "La galleria delle arti, Rome"
+location: "Rome"
 date: 2025-04-12
 date_label: "12/04 - 13/04"
-collaborators: "POCHE CLTV"
+collaborators: "POCHE CLTV at La Galleria delle Arti"
 ---
