@@ -11,6 +11,8 @@ collections:
   projects:
     output: false
     sort_by: order
+  coding:
+    output: false
   teaching:
     output: false
 

@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<article class="page">
+  <header>
+    <h1>{{ page.title }}</h1>
+  </header>
+  <ul class="idx-list">
+    {% assign items = site.coding | sort: "order" %}
+    {% assign years = items | group_by: "year" | sort: "name" | reverse %}
+    {% for year in years %}
+    {% for item in year.items %}
+    <li class="idx-row idx-row-coding">
+      <span class="idx-year">{% if forloop.first %}{{ year.name }}{% endif %}</span>
+      <div class="idx-thumb">
+        {% if item.thumb %}<img src="{{ item.thumb | relative_url }}" alt="">{% endif %}
+      </div>
+      <div class="idx-body">
+        <a class="idx-title" href="{{ item.link }}">{{ item.title }}</a>
+        <p class="idx-excerpt">{{ item.description }}</p>
+      </div>
+    </li>
+    {% endfor %}
+    {% endfor %}
+  </ul>
+</article>
