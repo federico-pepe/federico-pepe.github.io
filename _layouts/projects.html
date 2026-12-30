@@ -5,19 +5,19 @@ layout: default
   <header>
     <h1>{{ page.title }}</h1>
   </header>
-  <div class="projects-grid">
+  <ul class="idx-list">
     {% assign sorted_projects = site.projects | sort: "order" %}
     {% for project in sorted_projects %}
-    <div class="project-card">
-      <div class="project-card-thumb{% unless project.thumb %} is-placeholder{% endunless %}">
-        {% if project.thumb %}<img src="{{ project.thumb | relative_url }}" alt="{{ project.title }}">{% endif %}
+    <li class="idx-row idx-row-project">
+      <div class="idx-thumb">
+        {% if project.thumb %}<img src="{{ project.thumb | relative_url }}" alt="">{% endif %}
       </div>
-      <div class="project-card-body">
-        <h2 class="project-title">{{ project.title }}</h2>
-        <p class="project-desc">{{ project.description }}</p>
-        {% if project.link %}<a class="project-link" href="{{ project.link }}">{{ project.link_label | default: project.link }}</a>{% endif %}
+      <div class="idx-body">
+        {% if project.link %}<a class="idx-title" href="{{ project.link }}">{{ project.title }}</a>{% else %}<span class="idx-title">{{ project.title }}</span>{% endif %}
+        <p class="idx-excerpt">{{ project.description }}</p>
       </div>
-    </div>
+      {% if project.link_label %}<span class="idx-tag">{{ project.link_label }}</span>{% endif %}
+    </li>
     {% endfor %}
-  </div>
+  </ul>
 </article>
