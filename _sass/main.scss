@@ -19,13 +19,38 @@
   --mid:    #888888;
   --faint:  #E5E5E5;
   --fill:   #F2F2F2;
-  --accent: #0000FF;
+  --accent: #419DC3;
+  --iso-front: #4AB4C0;
+  --iso-side:  #419DC3;
+  --iso-under: #274256;
+  --iso-tint:  #F4FAFB;
   --waring: rgb(255, 193, 7);
   --warning-subtle: rgb(255, 243, 205);
   --col:    850px;
   --sans:   system-ui, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
   --serif:  "Source Serif 4", ui-serif, Georgia, serif;
   --mono:   "Courier New", Courier, monospace;
+}
+
+// ── Isometric block ───────────────────────────────────────────────────────────
+
+// Flat isometric block. The element must leave --d free on the right
+// and --d * .577 free below.
+@mixin iso($depth) {
+  --d: #{$depth};
+  position: relative;
+
+  &::before, &::after { content: ""; position: absolute; pointer-events: none; }
+  &::after {
+    left: 100%; top: 0; width: var(--d); height: 100%;
+    background: var(--iso-side);
+    transform-origin: 0 0; transform: skewY(30deg);
+  }
+  &::before {
+    left: 0; top: 100%; width: 100%; height: calc(var(--d) * .577);
+    background: var(--iso-under);
+    transform-origin: 0 0; transform: skewX(60deg);
+  }
 }
 
 // ── Reset ─────────────────────────────────────────────────────────────────────
@@ -44,7 +69,9 @@ html {
 
 body {
   font-family: var(--sans);
-  background: var(--bg);
+  // Grid with the blocks' geometry: flat horizontals and verticals, depth at 30deg.
+  // 52x30 tile, because 30/52 = tan(30deg). Colour is neutral grey.
+  background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='30'%3E%3Cpath d='M0 .5H52M.5 0V30M0 0L52 30' fill='none' stroke='%23000' stroke-opacity='.04'/%3E%3C/svg%3E");
   color: var(--ink);
   line-height: 1.7;
   padding: 0 1rem;
@@ -225,9 +252,13 @@ nav {
 // ── Colophon ──────────────────────────────────────────────────────────────────
 
 .colophon {
-  margin: 0.75rem 0 1.5rem;
+  // Block like the posts, in warm colours so it does not read as one.
+  @include iso(6px);
+  --iso-side:  #E09A3E;
+  --iso-under: #8A5A22;
+  margin: 0.75rem var(--d) 1.5rem 0;
   padding: 1.1rem 1.25rem;
-  background: var(--fill);
+  background: #FCE3B6;
   //border-left: 3px solid var(--fill);
   text-align: center;
 
@@ -243,7 +274,8 @@ nav {
 
 @media (min-width: 601px) {
   .colophon {
-    margin: 0 0 1.5rem;
+    --d: 12px;
+    margin: 0 var(--d) 1.5rem 0;
     padding: 1.25rem 1.5rem;
     //border-left: 3px solid var(--mid);
     p { font-size: 0.9rem; }
@@ -438,14 +470,16 @@ nav {
   }
 
   .post-tag {
+    @include iso(3px);
+    @media (min-width: 601px) { --d: 4px; }
+    margin-right: var(--d);
     font-size: 0.6rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--mid);
+    color: var(--ink);
     padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    background: var(--fill);
+    background: var(--iso-front);
   }
 
   h1 {
@@ -546,7 +580,7 @@ nav {
     cite {
       font-family: var(--sans);
       text-transform: uppercase;
-      color:var(--accent);
+      color: var(--iso-under);
       font-weight: 400;
       letter-spacing: 0.12em;
       display: block;
@@ -661,18 +695,19 @@ nav {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.6rem;
   margin-top: 2rem;
 
   li {
+    @include iso(3px);
+    @media (min-width: 601px) { --d: 4px; }
     font-family: var(--sans);
     font-size: 0.62rem;
     font-weight: 500;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--mid);
-    background: var(--fill);
-    border-radius: 999px;
+    color: var(--ink);
+    background: var(--iso-front);
     padding: 0.2rem 0.65rem;
   }
 }
@@ -792,7 +827,7 @@ nav {
     cite {
       font-family: var(--sans);
       text-transform: uppercase;
-      color:var(--accent);
+      color: var(--iso-under);
       font-weight: 400;
       letter-spacing: 0.12em;
       display: block;
@@ -825,7 +860,10 @@ nav {
 }
 
 .project-card {
-  border: 1px solid var(--faint);
+  @include iso(6px);
+  @media (min-width: 601px) { --d: 12px; }
+  background: var(--iso-tint);
+  margin: 0 var(--d) calc(var(--d) * .577) 0;
   display: flex;
   flex-direction: column;
 }
@@ -984,41 +1022,40 @@ footer {
   display: flex;
   flex-wrap: nowrap;
   overflow-x: auto;
-  gap: 0.4rem;
-  padding: 0.5rem 0 1.5rem;
+  gap: 0.75rem;
+  padding: 0.5rem 8px 1.5rem;
+  margin: 0 -8px;
   scrollbar-width: none;
 
   &::-webkit-scrollbar { display: none; }
 }
 
 .idx-pill {
+  @include iso(3px);
   flex: 0 0 auto;
   white-space: nowrap;
   font: 500 0.75rem/1 var(--sans);
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.45rem 0.8rem;
-  border: 1px solid var(--faint);
-  border-radius: 999px;
-  background: var(--bg);
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  background: var(--fill);
   color: var(--ink);
   cursor: pointer;
 
-  &:hover { border-color: var(--ink); }
+  &:hover { background: var(--faint); }
+  &:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+  &[aria-pressed="true"] { background: var(--iso-front); }
 
-  &[aria-pressed="true"] {
-    background: var(--ink);
-    border-color: var(--ink);
-    color: var(--bg);
-  }
+  @media (min-width: 601px) { --d: 5px; }
 }
 
 .idx-pill-n {
   color: var(--mid);
   font-variant-numeric: tabular-nums;
 
-  .idx-pill[aria-pressed="true"] & { color: var(--faint); }
+  .idx-pill[aria-pressed="true"] & { color: var(--ink); }
 }
 
 .idx-list {
@@ -1026,14 +1063,18 @@ footer {
 }
 
 .idx-row {
+  @include iso(6px);
+  background: var(--iso-tint);
+  margin: 0 var(--d) calc(var(--d) * .577 + 0.75rem) 0;
   display: grid;
   grid-template-columns: 4rem 1fr;   // mobile: date | title (year gets its own line)
   column-gap: 1rem;
   align-items: baseline;
-  padding: 0.85rem 0;
+  padding: 0.85rem 0.75rem;
   font-family: var(--sans);
 
   &[hidden] { display: none; }
+  @media (min-width: 601px) { --d: 12px; padding: 1rem; }
 }
 
 .idx-year,
@@ -1068,13 +1109,19 @@ footer {
 }
 
 .idx-tag {
+  @include iso(3px);
   grid-column: 2;
-  margin-top: 0.2rem;
+  justify-self: start;
+  margin-top: 0.4rem;
+  margin-bottom: 3px;
+  margin-right: 3px;
+  padding: 0.15rem 0.5rem;
+  background: var(--iso-front);
   font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--mid);
+  color: var(--ink);
 }
 
 @media (min-width: 601px) {
@@ -1092,11 +1139,11 @@ footer {
 
   .idx-tag {
     grid-column: auto;
+    --d: 4px;
     margin-top: 0;
     justify-self: end;
+    max-width: 9rem;
     padding: 0.2rem 0.55rem;
-    border-radius: 999px;
-    background: var(--fill);
   }
 }
 

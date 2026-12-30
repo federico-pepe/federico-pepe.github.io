@@ -32,6 +32,7 @@ exclude:
   - Gemfile.lock
   - README.md
   - CLAUDE.md
+  - docs/
   - .bundle/
   - vendor/
   - convert_posts.rb
