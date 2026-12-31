@@ -1091,6 +1091,10 @@ span.idx-title:hover { color: var(--ink); }
 .idx-row.idx-row-coding {
   align-items: start;
 
+  // Block, so the title drops the taller body line box; the negative margin
+  // brings its capitals level with the top of the thumbnail
+  .idx-title { display: block; margin-top: -0.3rem; }
+
   .idx-excerpt {
     display: block;
     overflow: visible;
@@ -1098,5 +1102,10 @@ span.idx-title:hover { color: var(--ink); }
 }
 
 @media (min-width: 601px) {
-  .idx-row.idx-row-coding { grid-template-columns: 4rem 7rem 1fr; }
+  .idx-row.idx-row-coding {
+    grid-template-columns: 4rem 7rem 1fr;
+
+    // Year level with the top of the thumbnail too
+    .idx-year { line-height: 1; margin-top: -0.1rem; }
+  }
 }
